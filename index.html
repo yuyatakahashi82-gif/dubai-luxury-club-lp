@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dubai Luxury Club - ASTRAVISTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0A0A0F;
+      color: #FFFFFF;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 80px;
+      height: 80px;
+      background: #0A0A0F;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #D4AF37;
+      letter-spacing: 4px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #D4AF37;
+    }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: #D4AF37;
+      color: #0A0A0F;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 700px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1440&h=700&fit=crop') center/cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(10, 10, 15, 0.7) 85%, #0A0A0F 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      padding: 0 80px 100px;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid #D4AF37;
+      border-radius: 20px;
+    }
+
+    .badge-icon {
+      color: #D4AF37;
+      width: 16px;
+      height: 16px;
+    }
+
+    .badge-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #D4AF37;
+      letter-spacing: 2px;
+    }
+
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: 72px;
+      font-weight: 600;
+      letter-spacing: 8px;
+    }
+
+    .subhead {
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 600px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-large {
+      padding: 18px 40px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-large.primary {
+      background: #D4AF37;
+      color: #0A0A0F;
+      border: none;
+    }
+
+    .btn-large.secondary {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-large:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Trust Logos */
+    .trust-logos {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 40px 120px;
+      background: #08080C;
+    }
+
+    .trust-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .trust-grid {
+      display: flex;
+      gap: 60px;
+    }
+
+    .trust-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 2px;
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 100px 120px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #D4AF37;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 40px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 16px;
+    }
+
+    /* Problems Section */
+    .problems {
+      background: #0A0A0F;
+    }
+
+    .problems-grid {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .problem-card {
+      width: 360px;
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+    }
+
+    .problem-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 28px;
+      margin-bottom: 20px;
+    }
+
+    .problem-icon i {
+      color: #D4AF37;
+      width: 24px;
+      height: 24px;
+    }
+
+    .problem-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .problem-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+    }
+
+    /* Value Section */
+    .value {
+      background: linear-gradient(180deg, #0A0A0F 0%, #12121A 50%, #0A0A0F 100%);
+    }
+
+    .value-grid {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .value-card {
+      width: 380px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+    }
+
+    .value-img {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 24px;
+    }
+
+    .value-num {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #D4AF37;
+      margin-bottom: 16px;
+    }
+
+    .value-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .value-desc {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .value-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D4AF37;
+    }
+
+    /* Lifestyle Section */
+    .lifestyle {
+      background: #0A0A0F;
+    }
+
+    .lifestyle-grid {
+      display: flex;
+      gap: 24px;
+    }
+
+    .lifestyle-card {
+      flex: 1;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .lifestyle-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    }
+
+    .lifestyle-label {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lifestyle-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Stats Section */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 60px 120px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #D4AF37;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 8px;
+    }
+
+    /* Membership Section */
+    .membership {
+      background: #0A0A0F;
+    }
+
+    .tier-grid {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 32px;
+    }
+
+    .tier-card {
+      width: 360px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-card.featured {
+      width: 380px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.06) 100%);
+      border: 2px solid #D4AF37;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .tier-badge.gold {
+      background: #D4AF37;
+      color: #0A0A0F;
+    }
+
+    .tier-badge.gray {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .tier-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .tier-card.featured .tier-name {
+      color: #D4AF37;
+    }
+
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .tier-currency {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .tier-amount {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 700;
+    }
+
+    .tier-features {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tier-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .tier-feature i {
+      color: #32D583;
+      width: 18px;
+      height: 18px;
+    }
+
+    .tier-btn {
+      width: 100%;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tier-btn.outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .tier-btn.filled {
+      background: #D4AF37;
+      border: none;
+      color: #0A0A0F;
+    }
+
+    .tier-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* CTA Section */
+    .cta {
+      position: relative;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1440&h=500&fit=crop') center/cover;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(10, 10, 15, 0.75) 0%, rgba(10, 10, 15, 0.94) 100%);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 80px;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 600;
+    }
+
+    .cta-subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 600px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 48px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cta-btn.primary {
+      background: #D4AF37;
+      color: #0A0A0F;
+      border: none;
+    }
+
+    .cta-btn.secondary {
+      background: transparent;
+      color: #D4AF37;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .cta-trust {
+      display: flex;
+      gap: 32px;
+    }
+
+    .cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .cta-trust-item i {
+      color: #32D583;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 60px 120px;
+      background: #06060A;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      width: 320px;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #D4AF37;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 80px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: #D4AF37;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: #D4AF37;
+      color: #0A0A0F;
+    }
+
+    .social-link i {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .problems-grid,
+      .value-grid,
+      .tier-grid {
+        flex-wrap: wrap;
+      }
+
+      .lifestyle-grid {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 0 24px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .section {
+        padding: 60px 24px;
+      }
+
+      .headline {
+        font-size: 40px;
+        letter-spacing: 4px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .stats {
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">ASTRAVISTA</div>
+      <nav class="nav">
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Benefits</a>
+        <a href="#" class="nav-link">Membership</a>
+        <button class="btn-primary">Join Now</button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="badge">
+          <i data-lucide="crown" class="badge-icon"></i>
+          <span class="badge-text">Dubai Luxury Club</span>
+        </div>
+        <h1 class="headline">究極の新価値</h1>
+        <p class="subhead">Web3時代の新しいメンバーシップ体験</p>
+        <p class="hero-desc">暗号資産と実物資産を融合した、唯一無二のラグジュアリー体験をドバイから</p>
+        <div class="hero-cta">
+          <button class="btn-large primary">今すぐ参加</button>
+          <button class="btn-large secondary">詳しく見る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Logos -->
+    <section class="trust-logos">
+      <p class="trust-label">Trusted by leading investors worldwide</p>
+      <div class="trust-grid">
+        <span class="trust-logo">BINANCE</span>
+        <span class="trust-logo">COINBASE</span>
+        <span class="trust-logo">CRYPTO.COM</span>
+        <span class="trust-logo">METAMASK</span>
+        <span class="trust-logo">LEDGER</span>
+      </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section problems">
+      <div class="section-header">
+        <p class="section-label">CHALLENGES</p>
+        <h2 class="section-title">暗号資産投資家が直面する課題</h2>
+      </div>
+      <div class="problems-grid">
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i data-lucide="globe"></i>
+          </div>
+          <h3 class="problem-title">クロスボーダー決済の複雑さ</h3>
+          <p class="problem-desc">国際送金の手数料、時間、規制の壁が投資機会を制限しています</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i data-lucide="link"></i>
+          </div>
+          <h3 class="problem-title">暗号資産と実世界の断絶</h3>
+          <p class="problem-desc">デジタル資産を実生活で活用する方法が限られています</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i data-lucide="gem"></i>
+          </div>
+          <h3 class="problem-title">メンバーシップの価値不足</h3>
+          <p class="problem-desc">従来の会員制度は実質的な資産価値を提供していません</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Section -->
+    <section class="section value">
+      <div class="section-header">
+        <p class="section-label">VALUE PILLARS</p>
+        <h2 class="section-title">DLCが提供する3つの価値</h2>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-img" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=380&h=160&fit=crop')"></div>
+          <div class="value-num">01</div>
+          <h3 class="value-title">クリプトカード</h3>
+          <p class="value-desc">USDT/USDCで即時決済が可能なウォレット機能付きカード。世界中どこでもシームレスな支払いを実現します。</p>
+          <span class="value-tag">Instant Pay</span>
+        </div>
+        <div class="value-card">
+          <div class="value-img" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=380&h=160&fit=crop')"></div>
+          <div class="value-num">02</div>
+          <h3 class="value-title">不動産利用権</h3>
+          <p class="value-desc">ドバイの高級不動産への滞在権利を獲得。$5,000のカード費用が実質的な不動産アクセスに変わります。</p>
+          <span class="value-tag">Real Estate Access</span>
+        </div>
+        <div class="value-card">
+          <div class="value-img" style="background-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=380&h=160&fit=crop')"></div>
+          <div class="value-num">03</div>
+          <h3 class="value-title">ロイヤリティプログラム</h3>
+          <p class="value-desc">NFTベースの会員証でポイント還元と特別特典を享受。透明性の高いリワードシステムです。</p>
+          <span class="value-tag">NFT Membership</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifestyle Section -->
+    <section class="section lifestyle">
+      <div class="section-header">
+        <p class="section-label">EXPERIENCE</p>
+        <h2 class="section-title">ラグジュアリーな体験</h2>
+        <p class="section-subtitle">DLCメンバーだけが体験できる特別な世界</p>
+      </div>
+      <div class="lifestyle-grid">
+        <div class="lifestyle-card" style="background-image: url('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&h=320&fit=crop')">
+          <div class="lifestyle-overlay">
+            <h3 class="lifestyle-label">Yacht Experience</h3>
+            <p class="lifestyle-desc">プライベートヨットでの特別な体験</p>
+          </div>
+        </div>
+        <div class="lifestyle-card" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=320&fit=crop')">
+          <div class="lifestyle-overlay">
+            <h3 class="lifestyle-label">Luxury Residence</h3>
+            <p class="lifestyle-desc">ドバイの高級レジデンスでの滞在</p>
+          </div>
+        </div>
+        <div class="lifestyle-card" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&h=320&fit=crop')">
+          <div class="lifestyle-overlay">
+            <h3 class="lifestyle-label">VIP Events</h3>
+            <p class="lifestyle-desc">会員限定の特別イベントへの招待</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-num">$50M+</div>
+        <div class="stat-label">運用資産総額</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2,500+</div>
+        <div class="stat-label">会員数</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">提携不動産物件</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">決済成功率</div>
+      </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="section membership">
+      <div class="section-header">
+        <p class="section-label">MEMBERSHIP</p>
+        <h2 class="section-title">会員プラン</h2>
+        <p class="section-subtitle">あなたに最適なプランをお選びください</p>
+      </div>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-name">Standard</div>
+          <div class="tier-price">
+            <span class="tier-currency">$</span>
+            <span class="tier-amount">1,000</span>
+          </div>
+          <div class="tier-features">
+            <div class="tier-feature"><i data-lucide="check"></i>基本クリプトカード</div>
+            <div class="tier-feature"><i data-lucide="check"></i>ポイント還元 1%</div>
+            <div class="tier-feature"><i data-lucide="check"></i>会員専用イベント招待</div>
+          </div>
+          <button class="tier-btn outline">選択する</button>
+        </div>
+        <div class="tier-card featured">
+          <span class="tier-badge gold">Most Popular</span>
+          <div class="tier-name">VIP</div>
+          <div class="tier-price">
+            <span class="tier-currency">$</span>
+            <span class="tier-amount">5,000</span>
+          </div>
+          <div class="tier-features">
+            <div class="tier-feature"><i data-lucide="check"></i>プレミアムクリプトカード</div>
+            <div class="tier-feature"><i data-lucide="check"></i>ドバイ不動産滞在権（年間7日）</div>
+            <div class="tier-feature"><i data-lucide="check"></i>ポイント還元 3%</div>
+            <div class="tier-feature"><i data-lucide="check"></i>VIP専用コンシェルジュ</div>
+            <div class="tier-feature"><i data-lucide="check"></i>NFT会員証</div>
+          </div>
+          <button class="tier-btn filled">今すぐ参加</button>
+        </div>
+        <div class="tier-card">
+          <span class="tier-badge gray">Invitation Only</span>
+          <div class="tier-name">Contribution</div>
+          <div class="tier-price">
+            <span class="tier-amount" style="font-size: 40px;">要相談</span>
+          </div>
+          <div class="tier-features">
+            <div class="tier-feature"><i data-lucide="check"></i>VIP全特典を含む</div>
+            <div class="tier-feature"><i data-lucide="check"></i>収益分配プログラム</div>
+            <div class="tier-feature"><i data-lucide="check"></i>専用投資機会へのアクセス</div>
+          </div>
+          <button class="tier-btn outline">お問い合わせ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="cta-bg"></div>
+      <div class="cta-overlay"></div>
+      <div class="cta-content">
+        <h2 class="cta-title">新しい価値の世界へ</h2>
+        <p class="cta-subtitle">今すぐDubai Luxury Clubに参加して、Web3時代の特別な体験を手に入れましょう</p>
+        <div class="cta-buttons">
+          <button class="cta-btn primary">
+            <i data-lucide="crown"></i>
+            メンバーになる
+          </button>
+          <button class="cta-btn secondary">お問い合わせ</button>
+        </div>
+        <div class="cta-trust">
+          <div class="cta-trust-item"><i data-lucide="shield-check"></i>セキュア決済</div>
+          <div class="cta-trust-item"><i data-lucide="lock"></i>KYC/AML準拠</div>
+          <div class="cta-trust-item"><i data-lucide="award"></i>UAE認可</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-logo">ASTRAVISTA</div>
+          <p class="footer-tagline">Web3時代の新しいラグジュアリー体験を提供する、ドバイ発のプレミアム会員制クラブ</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Team</a>
+            <a href="#">Careers</a>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+            <a href="#">Help Center</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Compliance</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2024 ASTRAVISTA. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i data-lucide="twitter"></i></a>
+          <a href="#" class="social-link"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-link"><i data-lucide="linkedin"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
